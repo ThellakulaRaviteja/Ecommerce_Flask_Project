@@ -1,0 +1,21 @@
+{% extends "user/user_base.html" %}
+
+{% block sidebar %}User Dashboard{% endblock %}
+
+
+{% block content %}
+<h1 style="text-align: center;">User Dashboard</h1>
+
+<div class="search-card">
+    <h2>What do you want?</h2>
+
+    <form method="post">
+        <input
+            type="text"
+            name="query"
+            placeholder="Type here..."
+            required>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endblock %}

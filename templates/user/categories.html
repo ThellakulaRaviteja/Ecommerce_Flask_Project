@@ -1,0 +1,80 @@
+{% extends "user/user_base.html" %}
+{% block title %}Categories{% endblock %}
+
+{% block content %}
+
+<!-- ================= HEADER ================= -->
+<div class="page-header">
+    <h1>Categories</h1>
+    <button class="add-btn">+ Add Category</button>
+</div>
+
+<!-- ================= CONTROLS (SEARCH / SORT / FILTER) ================= -->
+<div class="controls-header">
+    <div class="left-controls">
+        <input type="text" placeholder="Search categories...">
+    </div>
+
+    <div class="right-controls">
+        <select>
+            <option>Sort by</option>
+            <option>A–Z</option>
+            <option>Z–A</option>
+        </select>
+
+        <select>
+            <option>All Categories</option>
+        </select>
+    </div>
+</div>
+
+<!-- ================= CATEGORY GRID ================= -->
+{% if not selected_category %}
+
+<div class="categories-grid">
+    {% for cat in categories %}
+    <div class="category-card"
+         onclick="window.location.href='/user/categories?category={{ cat.name }}'">
+
+        <div class="category-img">
+            <img src="{{ url_for('static', filename=cat.image) }}" alt="{{ cat.name }}">
+        </div>
+
+        <div class="category-content">
+            <h3>{{ cat.name }}</h3>
+            <p>{{ cat.desc }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endif %}
+
+<!-- ================= PRODUCTS GRID ================= -->
+{% if selected_category %}
+
+<h2 class="section-title">{{ selected_category }} Products</h2>
+
+{% if items %}
+<div class="product-grid">
+    {% for item in items %}
+    <div class="product-card">
+        <img src="/{{ item.IMAGE_URL }}" alt="{{ item.NAME }}">
+        <h3>{{ item.NAME }}</h3>
+        <p class="price">₹{{ item.PRICE }}</p>
+
+        {% if item.STOCK > 0 %}
+            <span class="in-stock">In Stock</span>
+        {% else %}
+            <span class="out-stock">Out of Stock</span>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No products found.</p>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}
